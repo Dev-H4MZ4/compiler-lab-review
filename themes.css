@@ -10,8 +10,8 @@
 :root,
 [data-theme="liquid-glass"] {
   color-scheme: dark;
-  --font-heading: 'Cairo', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  --font-heading: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --bg-page: #0a1428;
@@ -95,7 +95,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="web-1995"] {
   color-scheme: light;
-  --font-heading: 'Tahoma', 'Cairo', sans-serif;
+  --font-heading: 'Tahoma', 'Readex Pro', sans-serif;
   --font-body: 'Tahoma', 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'Courier New', 'JetBrains Mono', monospace;
 
@@ -171,7 +171,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="skeuomorphism"] {
   color-scheme: light;
-  --font-heading: 'Cairo', 'Playfair Display', Georgia, serif;
+  --font-heading: 'Readex Pro', Georgia, serif;
   --font-body: 'IBM Plex Sans Arabic', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -259,7 +259,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="flat-design"] {
   color-scheme: light;
-  --font-heading: 'Cairo', 'Space Grotesk', sans-serif;
+  --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -333,7 +333,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="material"] {
   color-scheme: light;
-  --font-heading: 'Cairo', sans-serif;
+  --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -404,7 +404,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="neumorphism"] {
   color-scheme: light;
-  --font-heading: 'Cairo', sans-serif;
+  --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -462,7 +462,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="glassmorphism"] {
   color-scheme: dark;
-  --font-heading: 'Cairo', 'Space Grotesk', sans-serif;
+  --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -524,7 +524,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="neo-brutalism"] {
   color-scheme: light;
-  --font-heading: 'Cairo', 'Space Grotesk', sans-serif;
+  --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -591,7 +591,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="cyberpunk"] {
   color-scheme: dark;
-  --font-heading: 'Space Grotesk', 'Cairo', monospace;
+  --font-heading: 'JetBrains Mono', 'Readex Pro', monospace;
   --font-body: 'IBM Plex Sans Arabic', 'JetBrains Mono', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -655,7 +655,7 @@
    ---------------------------------------------------------------------------- */
 [data-theme="bento-minimal"] {
   color-scheme: light;
-  --font-heading: 'Cairo', system-ui, sans-serif;
+  --font-heading: 'Readex Pro', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
