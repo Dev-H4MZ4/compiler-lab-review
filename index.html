@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="liquid-glass">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة لاب الكومبايلر — شرح الملزمة وتدريب عملي</title>
+  <meta name="description" content="مراجعة شاملة ومبسطة لاختبار لاب الكومبايلر: السؤال الأول (Lex & Yacc والجداول)، السؤال الثاني (Derivations)، والسؤال الثالث (RE → NFA → DFA)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Compact Mobile-First Sticky Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">{λ}</div>
+        <div>
+          <h1 class="brand-title">مراجعة لاب الكومبايلر</h1>
+          <p class="brand-subtitle">ملخص الملزمة كامل · 3 أسئلة الاختبار</p>
+        </div>
+      </div>
+
+      <!-- Compact Theme Switcher (Single-word names + Prev/Next arrows) -->
+      <div class="theme-controls" aria-label="تغيير شكل الموقع">
+        <button type="button" id="prev-theme-btn" class="icon-btn arrow-btn" aria-label="التصميم السابق" title="التصميم السابق">›</button>
+        <label for="theme-select" class="sr-only">التصميم</label>
+        <select id="theme-select" name="theme" class="philosophy-select" aria-label="اختر تصميم الواجهة">
+          <button>
+            <selectedcontent></selectedcontent>
+          </button>
+        </select>
+        <button type="button" id="next-theme-btn" class="icon-btn arrow-btn" aria-label="التصميم التالي" title="التصميم التالي">‹</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Study Workspace -->
+  <main class="main-container">
+    <!-- Quick Exam Map (3 Questions Overview) -->
+    <nav class="nav-tabs" role="tablist" aria-label="أسئلة اختبار لاب الكومبايلر">
+      <button type="button" class="tab-btn" role="tab" id="tab-q1" aria-controls="panel-q1" aria-selected="true" data-tab="q1">
+        <span class="tab-num">Q1</span>
+        <span class="tab-label">Lex</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-q2" aria-controls="panel-q2" aria-selected="false" data-tab="q2">
+        <span class="tab-num">Q2</span>
+        <span class="tab-label">Deriv</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-q3" aria-controls="panel-q3" aria-selected="false" data-tab="q3">
+        <span class="tab-num">Q3</span>
+        <span class="tab-label">NFA/DFA</span>
+      </button>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 1: QUESTION 1 (Pages 1–4 / Original 4, 5, 7, 8)              -->
+    <!-- ================================================================== -->
+    <section id="panel-q1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-q1">
+      <!-- Exam Tip Banner -->
+      <div class="tip-banner">
+        <strong>📌 ماذا يأتي في السؤال الأول؟</strong>
+        يأتي من أول 4 صفحات بالملزمة (أصل 4، 5، 7، 8)، خاصة <strong>جدولَي التعابير النمطية (Table 1 &amp; Table 2)</strong>، ومراحل الكومبايلر، وأوامر Lex/Yacc، ومحدودية Lex، وبنية ملف Lex.
+      </div>
+
+      <!-- 1. Compilation Sequence (Figure 1) & Build Commands (Figure 2) -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>1️⃣ كيف يعمل الكومبايلر؟ (ص 1–2 / أصل 4–5)</h2>
+            <p>اضغط على كل مرحلة لترى دورها ومثال الملزمة <code>a = b + c * d</code>:</p>
+          </div>
+          <span class="badge">Figure 1 &amp; 2</span>
+        </div>
+
+        <div class="pipeline-grid" id="pipeline-grid"></div>
+        <div class="sub-card" id="pipeline-detail" style="margin-top: 0.85rem;"></div>
+
+        <h3 style="margin-top: 1.25rem;">كيف نبني كومبايلر باستخدام Lex و Yacc؟ (الأوامر الـ 3 بالترتيب)</h3>
+        <div class="grid-3" id="build-commands-grid"></div>
+      </article>
+
+      <!-- 2. Lex Limitations, Rules & Predefined Variables -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>2️⃣ أهم قواعد ونقاط Lex النظري (ص 3–4 / أصل 7–8)</h2>
+            <p>ملخص مركز وسهل الحفظ لأهم النقاط التي تتكرر في الاختبار:</p>
+          </div>
+          <span class="badge">نقاط ذهبية</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>لماذا لا يكفي Lex وحده؟ (FSA vs Stack)</h3>
+            <p>
+              يحوّل <strong>Lex</strong> التعابير النمطية إلى <strong>FSA (آلة حالات محدودة)</strong> لها حالات وانتقالات فقط <strong>بدون Stack</strong>؛ لذلك <strong>يعجز عن تحليل التراكيب المتداخلة</strong> مثل الأقواس <code>(( ))</code>.
+            </p>
+            <p style="margin-bottom: 0;">
+              الحل هو <strong>Yacc</strong> لأنه يضيف <strong>Stack</strong> فوق الـ FSA فيستطيع تحليل التداخل والقواعد النحوية بسهولة.
+            </p>
+          </div>
+
+          <div class="sub-card">
+            <h3>بنية ملف Lex وقواعد المطابقة</h3>
+            <ul class="clean-list">
+              <li><strong>الأقسام الـ 3</strong> مفصولة بـ <code>%%</code>: التعريفات (<code>definitions</code>) ثم القواعد (<code>rules</code>) ثم الدوال (<code>subroutines</code>).</li>
+              <li><strong>أقصر ملف Lex يعمل:</strong> هو <code>%%</code> فقط (ينسخ من <code>stdin</code> إلى <code>stdout</code> تلقائياً عبر <code>ECHO</code>).</li>
+              <li><strong>قاعدة أطول مطابقة (Longest Match):</strong> إذا طابق نمطان نفس النص يفوز الأطول؛ وإذا تساوى الطول يفوز النمط المكتوب أولاً.</li>
+              <li><strong>داخل الأقواس المربعة <code>[]</code>:</strong> تفقد كل الرموز معناها الخاص ما عدا <code>-</code> (مدى بين حرفين) و <code>^</code> (نفي إذا جاءت أول حرف فقط).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.15rem;">المتغيرات والدوال الجاهزة في Lex (احفظ وظيفة كل واحد)</h3>
+        <div class="grid-3" id="lex-predefined-grid"></div>
+      </article>
+
+      <!-- 3. Table 1 & Table 2 + Live Regex Sandbox -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>3️⃣ جدولَا التعابير النمطية في Lex (Table 1 &amp; Table 2)</h2>
+            <p>اضغط على أي صف في الجدول لتجربته فوراً في المختبر أسفله — ولاحظ الفرق بين ✓ (يطابق) و ✗ (لا يطابق).</p>
+          </div>
+          <span class="badge">الأهم في س1</span>
+        </div>
+
+        <div class="input-row">
+          <input type="search" id="table-filter-input" class="input-field input-rtl" dir="rtl" placeholder="ابحث برمز أو كلمة... مثل [^ab] أو abc*" aria-label="ابحث في الجداول" />
+        </div>
+
+        <div class="stack-gap">
+          <div tabindex="0" role="region" aria-labelledby="t1-caption" class="table-wrapper stackable-table">
+            <table>
+              <caption id="t1-caption">Table 1: Pattern Matching Primitives (الرموز الأساسية)</caption>
+              <thead>
+                <tr>
+                  <th>الرمز</th>
+                  <th>المعنى بالملزمة</th>
+                  <th>الشرح المبسط</th>
+                  <th>يطابق ✓ / لا يطابق ✗</th>
+                </tr>
+              </thead>
+              <tbody id="lex-table-1-body"></tbody>
+            </table>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="t2-caption" class="table-wrapper stackable-table">
+            <table>
+              <caption id="t2-caption">Table 2: Pattern Matching Examples (أمثلة المطابقة — ركّز على الفخاخ!)</caption>
+              <thead>
+                <tr>
+                  <th>التعبير</th>
+                  <th>المطابقة بالملزمة</th>
+                  <th>الشرح المبسط</th>
+                  <th>مثال ✓ / فخ ✗</th>
+                </tr>
+              </thead>
+              <tbody id="lex-table-2-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Live Lex Regex Sandbox -->
+        <div class="sub-card" style="margin-top: 1rem;">
+          <h3>🧪 جرّب بنفسك (مختبر مطابقة Regex)</h3>
+          <div class="input-row">
+            <input type="text" id="sandbox-pattern" class="input-field" value="^abc*$" aria-label="النمط" />
+            <input type="text" id="sandbox-test" class="input-field" value="ab" aria-label="النص للاختبار" />
+            <button type="button" id="sandbox-run-btn" class="btn">اختبر</button>
+          </div>
+          <div id="sandbox-output" class="regex-result match">جاهز للاختبار...</div>
+        </div>
+      </article>
+
+      <!-- 4. Quick Quiz -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>4️⃣ اختبر نفسك في السؤال الأول (10 أسئلة سريعة)</h2>
+            <p>تأكد من جاهزيتك قبل الانتقال للسؤال الثاني.</p>
+          </div>
+          <span class="badge" id="quiz-score-badge">النتيجة: 0 / 10</span>
+        </div>
+        <div id="quiz-container"></div>
+      </article>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 2: QUESTION 2 (Pages 5–7 — Derivations)                      -->
+    <!-- ================================================================== -->
+    <section id="panel-q2" class="tab-panel" role="tabpanel" aria-labelledby="tab-q2">
+      <div class="tip-banner">
+        <strong>📌 ماذا يأتي في السؤال الثاني؟</strong>
+        تعطيك الأستاذة أرقاماً بينها عمليات (جمع، طرح، ضرب، قسمة مثل <code>19 + 97 * 8.9</code> أو <code>6 + 7 / 2</code>) مع القواعد (Grammar)، والمطلوب كتابة خطوات الاشتقاق <strong>Rightmost</strong> أو <strong>Leftmost</strong> كما في ص 5 والسبورة ص 6–7.
+      </div>
+
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>كيف تحل السؤال الثاني بسهولة؟ (ص 5–7)</h2>
+            <p>افهم القواعد الـ 3 وطريقة الاختيار ولن تخطئ في أي مسألة:</p>
+          </div>
+          <span class="badge">Grammar</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>القواعد النحوية (Grammar) في الملزمة والسبورة:</h3>
+            <pre>E → E + T | E - T | T
+T → T * F | T / F | F
+F → ( E ) | num  (أو id)</pre>
+            <p style="font-size: 0.86rem; margin: 0;">
+              💡 لاحظ لماذا القواعد بهذا الترتيب: <code>E</code> للجمع والطرح، و <code>T</code> للضرب والقسمة، و <code>F</code> للأقواس والأرقام — حتى يُنفّذ الضرب والقسمة قبل الجمع والطرح!
+            </p>
+          </div>
+
+          <div class="sub-card">
+            <h3>القاعدة الذهبية للحل في 3 خطوات:</h3>
+            <ol class="clean-list">
+              <li><strong>ابدأ دائماً من <code>E</code></strong> ثم انظر لآخر عملية ذات أولوية أقل (<code>+</code> أو <code>-</code>) فاستخدم <code>E → E + T</code> (أو <code>E - T</code>).</li>
+              <li><strong>في Rightmost:</strong> في كل سطر استبدل <strong>آخر رمز كبير جهة اليمين</strong> (أول <code>T</code> أو <code>F</code> أو <code>E</code> من اليمين).</li>
+              <li><strong>في Leftmost:</strong> في كل سطر استبدل <strong>أول رمز كبير جهة اليسار</strong>، واستمر حتى تتحول كل الرموز إلى <code>num</code> (أو <code>id</code>).</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive Derivation Simulator -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>⚡ محاكي الاشتقاق خطوة بخطوة + شجرة الإعراب</h2>
+            <p>اختر مثال الملزمة أو السبورة أو اكتب أي مسألة من عندك وتدرّب عليها:</p>
+          </div>
+          <span class="badge">تفاعلي</span>
+        </div>
+
+        <div class="preset-row" id="q2-presets"></div>
+
+        <div class="input-row">
+          <input type="text" id="q2-expr-input" class="input-field" value="19 + 97 * 8.9" placeholder="مثال: 6 + 7 / 2" aria-label="التعبير الحسابي" />
+          <select id="q2-mode-select" class="philosophy-select compact-select" aria-label="نوع الاشتقاق">
+            <option value="rightmost" selected>Rightmost (من اليمين)</option>
+            <option value="leftmost">Leftmost (من اليسار)</option>
+          </select>
+          <select id="q2-terminal-select" class="philosophy-select compact-select" aria-label="الرمز النهائي">
+            <option value="num" selected>الرمز: num</option>
+            <option value="id">الرمز: id</option>
+          </select>
+          <button type="button" id="q2-run-btn" class="btn">ابدأ الاشتقاق</button>
+        </div>
+
+        <div id="q2-error" class="error-box" hidden></div>
+
+        <!-- Step Player -->
+        <div class="derivation-banner">
+          <div class="banner-meta">
+            <span class="badge" id="q2-step-counter">الخطوة 0 / 0</span>
+            <span class="badge" id="q2-rule-applied">القاعدة: —</span>
+          </div>
+          <div class="sentential-form" id="q2-current-form"></div>
+          <div class="player-controls">
+            <button type="button" id="q2-first-btn" class="btn btn-secondary btn-sm">⏮ البداية</button>
+            <button type="button" id="q2-prev-btn" class="btn btn-secondary btn-sm">→ السابق</button>
+            <button type="button" id="q2-play-btn" class="btn btn-sm">▶ تشغيل</button>
+            <button type="button" id="q2-next-btn" class="btn btn-secondary btn-sm">التالي ←</button>
+            <button type="button" id="q2-last-btn" class="btn btn-secondary btn-sm">النهاية ⏭</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>خطوات الاشتقاق الكاملة (اضغط أي خطوة لمشاهدتها):</h3>
+            <ul class="derivation-trace" id="q2-trace-list"></ul>
+          </div>
+          <div>
+            <h3>شجرة الإعراب (Syntax Tree):</h3>
+            <p class="scroll-hint">↔ اسحب الرسم لليمين أو اليسار على الجوال لو كان كبيراً</p>
+            <div class="svg-stage" id="q2-tree-svg"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 3: QUESTION 3 (Pages 8–9 — RE -> NFA -> DFA)                 -->
+    <!-- ================================================================== -->
+    <section id="panel-q3" class="tab-panel" role="tabpanel" aria-labelledby="tab-q3">
+      <div class="tip-banner">
+        <strong>📌 ماذا يأتي في السؤال الثالث؟</strong>
+        تعطيك الأستاذة معادلة Regular Expression مثل <code>(a|b)*abb</code>، تدخلها في برنامج اللاب (ص 9) فيخرج لك <strong>جدول NFA</strong> و <strong>جدول DFA</strong>، والمطلوب منك <strong>رسم الدوائر والأسهم</strong> في ورقة الاختبار بناءً على الجدولين (مثل ص 8)!
+      </div>
+
+      <!-- Step-by-Step Drawing Guide -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>كيف تقرأ الجدول وترسمه في الاختبار بدون غلط؟ (4 قواعد فقط)</h2>
+          </div>
+          <span class="badge">مفتاح الدرجة الكاملة</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <p><strong>1️⃣ علامة البداية <code>&gt;</code>:</strong> مثل <code>&gt;s0</code> أو <code>&gt;s6</code> ← ارسم سهماً داخلاً من الخارج إلى هذه الدائرة واكتب عليه <code>start</code>.</p>
+            <p style="margin-bottom: 0;"><strong>2️⃣ علامة القبول <code>{ }</code>:</strong> مثل <code>{s4}</code> أو <code>{s13}</code> ← ارسم لها <strong>دائرتين متداخلتين</strong> (Accepting State).</p>
+          </div>
+          <div class="sub-card">
+            <p><strong>3️⃣ الشرطة <code>--</code>:</strong> معناها لا يوجد انتقال لهذا الحرف ← لا ترسم سهماً.</p>
+            <p style="margin-bottom: 0;"><strong>4️⃣ انتقال <code>epsilon</code> (في الـ NFA فقط):</strong> ارسم سهماً للحالة المذكورة في عمود <code>epsilon</code> واكتب فوق السهم <code>ε</code>. <em>(جرّب الضغط على أي صف بالجدول أدناه وشاهد أسهمه تتوهج بالرسم!)</em></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive Generator -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>⚡ محاكي برنامج اللاب: أدخل المعادلة وشاهد الجدولين والرسمين</h2>
+            <p>جرّب مثال الملزمة <code>(a|b)*abb</code> أو أي معادلة أخرى للتدريب:</p>
+          </div>
+          <span class="badge">ص 8 و ص 9</span>
+        </div>
+
+        <div class="preset-row" id="q3-presets"></div>
+
+        <div class="input-row">
+          <input type="text" id="q3-regex-input" class="input-field" value="(a|b)*abb" placeholder="مثال: (a|b)*abb" aria-label="التعبير النمطي" />
+          <button type="button" id="q3-run-btn" class="btn">توليد الجداول والرسوم</button>
+        </div>
+
+        <div id="q3-error" class="error-box" hidden></div>
+
+        <div class="stats-terminal" id="q3-stats-box"></div>
+      </article>
+
+      <!-- DFA Table & Diagram -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>1. جدول ورسم الـ DFA</h2>
+            <p>اضغط على أي صف في الجدول لتحديد الحالة وأسهمها الخارجة في الرسم مباشرة:</p>
+          </div>
+          <span class="badge">DFA</span>
+        </div>
+        <div class="grid-2">
+          <div tabindex="0" role="region" aria-labelledby="dfa-caption" class="table-wrapper">
+            <table>
+              <caption id="dfa-caption">DFA Transition Table</caption>
+              <thead id="dfa-table-head"></thead>
+              <tbody id="dfa-table-body"></tbody>
+            </table>
+          </div>
+          <div>
+            <p class="scroll-hint">↔ اسحب الرسم لليمين أو اليسار على الجوال</p>
+            <div class="svg-stage" id="dfa-svg-stage"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- NFA Table & Diagram -->
+      <article class="card">
+        <div class="card-header-bar">
+          <div>
+            <h2>2. جدول ورسم الـ NFA (مع انتقالات ε)</h2>
+            <p>اضغط على أي صف لتمييز حالته وأسهمه في المخطط:</p>
+          </div>
+          <span class="badge">NFA</span>
+        </div>
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="nfa-caption" style="margin-bottom: 1rem;">
+          <table>
+            <caption id="nfa-caption">NFA Transition Table</caption>
+            <thead id="nfa-table-head"></thead>
+            <tbody id="nfa-table-body"></tbody>
+          </table>
+        </div>
+        <p class="scroll-hint">↔ اسحب رسم الـ NFA لليمين أو اليسار لعرض كل الحالات</p>
+        <div class="svg-stage" id="nfa-svg-stage"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    بالتوفيق في اختبار لاب الكومبايلر! ✨ يمكنك تغيير شكل الصفحة بأي وقت من الأعلى.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
