@@ -2,18 +2,78 @@
 // Compiler Lab Exam Review Data (Pages 1–9) — Student-Friendly Edition
 // ============================================================================
 
-// Short 1-word theme names for compact header combo box
+// Short 1-word theme names for compact header combo box + era metadata
 export const THEMES = [
-  { id: 'liquid-glass', label: 'Liquid' },
-  { id: 'bento-minimal', label: 'Minimal' },
-  { id: 'glassmorphism', label: 'Glass' },
-  { id: 'neumorphism', label: 'Soft' },
-  { id: 'neo-brutalism', label: 'Brutal' },
-  { id: 'material', label: 'Material' },
-  { id: 'flat-design', label: 'Flat' },
-  { id: 'cyberpunk', label: 'Cyber' },
-  { id: 'skeuomorphism', label: 'Classic' },
-  { id: 'web-1995', label: 'Retro95' }
+  {
+    id: 'liquid-glass',
+    label: 'Liquid',
+    era: 'Apple Liquid Glass',
+    years: '2025 – 2026',
+    desc: 'زجاج بصري سائل شفاف مع انكسار ضوئي حقيقي، لمعان حواف تفاعلي، وعدسة تنقل مرنة مثل iOS 26'
+  },
+  {
+    id: 'bento-minimal',
+    label: 'Minimal',
+    era: 'Bento Minimalism',
+    years: '2023 – 2026',
+    desc: 'بساطة شبكية فائقة الدقة، مساحات بيضاء متزنة، حدود شعرية ناعمة وتباين طباعي هادئ'
+  },
+  {
+    id: 'glassmorphism',
+    label: 'Glass',
+    era: 'Glassmorphism',
+    years: '2020 – 2023',
+    desc: 'ألواح أكريليك ضبابية مطفية بملمس حبيبي خفيف فوق كرات لونية متوهجة'
+  },
+  {
+    id: 'neumorphism',
+    label: 'Soft',
+    era: 'Neumorphism (Soft UI)',
+    years: '2019 – 2021',
+    desc: 'أسطح بارزة ومنحوتة من نفس خامة الخلفية بظلال إضاءة مزدوجة ناعمة تنغمس عند الضغط'
+  },
+  {
+    id: 'neo-brutalism',
+    label: 'Brutal',
+    era: 'Neo-Brutalism',
+    years: '2021 – 2024',
+    desc: 'حدود سوداء سميكة، ظلال صلبة حادة، ألوان جريئة فاقعة وفيزياء ضغط ميكانيكية فورية'
+  },
+  {
+    id: 'material',
+    label: 'Material',
+    era: 'Google Material Design',
+    years: '2014 – 2020',
+    desc: 'فيزياء الورق والارتفاعات الواقعية مع تموّج الحبر التفاعلي (Ink Ripple) عند اللمس'
+  },
+  {
+    id: 'flat-design',
+    label: 'Flat',
+    era: 'Flat Design / Metro',
+    years: '2012 – 2015',
+    desc: 'ألوان صريحة مسطحة بالكامل، زوايا هندسية حادة، بلا ظلال ولا تدرجات ولا زخرفة'
+  },
+  {
+    id: 'cyberpunk',
+    label: 'Cyber',
+    era: 'Cyberpunk Terminal HUD',
+    years: '2020s',
+    desc: 'واجهات مستقبلية بزوايا مشطوفة، خطوط مسح CRT، وتوهج نيون سيان وماجنتا'
+  },
+  {
+    id: 'skeuomorphism',
+    label: 'Classic',
+    era: 'Skeuomorphism (iOS 6 / Aqua)',
+    years: '2007 – 2012',
+    desc: 'محاكاة الخامات الواقعية: جلد مخيط، ورق كتان دافئ، وأزرار زجاجية لامعة (Aqua Gloss)'
+  },
+  {
+    id: 'web-1995',
+    label: 'Retro95',
+    era: 'Windows 95 / Web 1.0',
+    years: '1995 – 1999',
+    desc: 'نوافذ رمادية كلاسيكية بحواف ثلاثية الأبعاد مزدوجة وأزرار إغلاق وتصغير حقيقية'
+  }
 ];
 
 // ============================================================================

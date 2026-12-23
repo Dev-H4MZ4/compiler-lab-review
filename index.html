@@ -6,10 +6,47 @@
   <title>مراجعة لاب الكومبايلر — شرح الملزمة وتدريب عملي</title>
   <meta name="description" content="مراجعة شاملة ومبسطة لاختبار لاب الكومبايلر: السؤال الأول (Lex & Yacc والجداول)، السؤال الثاني (Derivations)، والسؤال الثالث (RE → NFA → DFA)." />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="themes.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get('theme');
+      var s = null;
+      try { s = localStorage.getItem('compiler-lab-theme'); } catch (e) {}
+      var t = p || s;
+      if (t) document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
+  <!-- Hidden SVG Optical Filters for Real Browser Refraction (Liquid Glass / Frosted Grain) -->
+  <svg class="era-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <!-- True Liquid Glass Optical Refraction Filter (Chromium backdrop-filter) -->
+      <filter id="liquid-glass-refract" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.009 0.011" numOctaves="2" seed="14" result="turbulence" />
+        <feGaussianBlur in="turbulence" stdDeviation="2.2" result="softMap" />
+        <feDisplacementMap in="SourceGraphic" in2="softMap" scale="24" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      </filter>
+
+      <!-- Subtle Liquid Lens Refraction for Floating Pills & Header -->
+      <filter id="liquid-lens-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.016" numOctaves="2" seed="42" result="lensNoise" />
+        <feGaussianBlur in="lensNoise" stdDeviation="1.8" result="lensMap" />
+        <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Live Ambient Era Stage (Reacts per Design Philosophy) -->
+  <div class="era-backdrop" aria-hidden="true">
+    <div class="era-orb orb-1"></div>
+    <div class="era-orb orb-2"></div>
+    <div class="era-orb orb-3"></div>
+    <div class="era-orb orb-4"></div>
+    <div class="era-ambient-overlay"></div>
+  </div>
+
   <!-- Compact Mobile-First Sticky Header -->
   <header class="top-header">
     <div class="header-inner">
@@ -37,8 +74,18 @@
 
   <!-- Main Study Workspace -->
   <main class="main-container">
+    <!-- Active Design Philosophy Strip -->
+    <div class="era-strip" id="era-strip" aria-live="polite">
+      <div class="era-strip-meta">
+        <span class="era-pill-years" id="era-years">2025 – 2026</span>
+        <strong class="era-strip-name" id="era-name">Apple Liquid Glass</strong>
+      </div>
+      <p class="era-strip-desc" id="era-desc">زجاج بصري سائل شفاف مع انكسار ضوئي حقيقي، لمعان حواف تفاعلي، وعدسة تنقل مرنة مثل iOS 26</p>
+    </div>
+
     <!-- Quick Exam Map (3 Questions Overview) -->
-    <nav class="nav-tabs" role="tablist" aria-label="أسئلة اختبار لاب الكومبايلر">
+    <nav class="nav-tabs" data-active-index="0" role="tablist" aria-label="أسئلة اختبار لاب الكومبايلر">
+      <div class="nav-lens-indicator" id="nav-lens-indicator" aria-hidden="true"></div>
       <button type="button" class="tab-btn" role="tab" id="tab-q1" aria-controls="panel-q1" aria-selected="true" data-tab="q1">
         <span class="tab-num">Q1</span>
         <span class="tab-label">Lex</span>

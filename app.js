@@ -59,10 +59,37 @@ function cycleTheme(delta) {
   applyTheme(THEMES[nextIdx].id, true);
 }
 
+function updateEraBanner(theme) {
+  const nameEl = document.getElementById('era-name');
+  const yearsEl = document.getElementById('era-years');
+  const descEl = document.getElementById('era-desc');
+  if (nameEl) nameEl.textContent = theme.era || theme.label;
+  if (yearsEl) yearsEl.textContent = theme.years || '';
+  if (descEl) descEl.textContent = theme.desc || '';
+}
+
+function positionNavLens(animateStretch = false) {
+  const nav = document.querySelector('.nav-tabs');
+  const lens = document.getElementById('nav-lens-indicator');
+  if (!nav || !lens) return;
+  const tabBtns = Array.from(nav.querySelectorAll('.tab-btn'));
+  const activeIdx = Math.max(0, tabBtns.findIndex((b) => b.getAttribute('aria-selected') === 'true'));
+  nav.setAttribute('data-active-index', String(activeIdx));
+
+  if (animateStretch) {
+    lens.classList.remove('is-moving');
+    void lens.offsetWidth;
+    lens.classList.add('is-moving');
+    clearTimeout(lens._stretchTimer);
+    lens._stretchTimer = setTimeout(() => lens.classList.remove('is-moving'), 380);
+  }
+}
+
 function applyTheme(themeId, persist = true) {
   const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
   document.documentElement.setAttribute('data-theme', theme.id);
   themeSelect.value = theme.id;
+  updateEraBanner(theme);
 
   if (persist) {
     localStorage.setItem('compiler-lab-theme', theme.id);
@@ -85,9 +112,12 @@ function initTabs() {
       const target = btn.dataset.tab;
       tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
       panels.forEach((p) => p.classList.toggle('active', p.id === `panel-${target}`));
+      positionNavLens(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+
+  positionNavLens(false);
 }
 
 // ============================================================================
@@ -770,9 +800,78 @@ function escapeAttr(str) {
   return escapeHtml(str).replace(/'/g, '&#39;');
 }
 
+function initThemePhysics() {
+  // 1. Dynamic Specular Light Tracking for Liquid Glass / Glassmorphism / Cyberpunk
+  let rafId = 0;
+  let lastTarget = null;
+  let lastX = 50;
+  let lastY = 20;
+
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      const theme = document.documentElement.getAttribute('data-theme');
+      if (theme !== 'liquid-glass' && theme !== 'glassmorphism' && theme !== 'cyberpunk') return;
+      const surface = e.target.closest('.card, .tip-banner, .era-strip, .nav-tabs, .btn, .tab-btn');
+      if (!surface) return;
+      const rect = surface.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      lastTarget = surface;
+      lastX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      lastY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          if (lastTarget) {
+            lastTarget.style.setProperty('--mx', `${lastX.toFixed(1)}%`);
+            lastTarget.style.setProperty('--my', `${lastY.toFixed(1)}%`);
+          }
+          rafId = 0;
+        });
+      }
+    },
+    { passive: true }
+  );
+
+  // 2. Scroll-reactive specular shimmer (especially tactile on mobile phones!)
+  let scrollRaf = 0;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        const scrollRatio = (window.scrollY % 600) / 600;
+        const wave = 20 + Math.sin(scrollRatio * Math.PI * 2) * 35 + 30;
+        document.documentElement.style.setProperty('--scroll-glint', `${wave.toFixed(1)}%`);
+        scrollRaf = 0;
+      });
+    },
+    { passive: true }
+  );
+
+  // 3. Authentic Google Material Design Ink Ripple on pointerdown
+  document.addEventListener('pointerdown', (e) => {
+    if (document.documentElement.getAttribute('data-theme') !== 'material') return;
+    const target = e.target.closest('.btn, .tab-btn, .pipeline-step, .quiz-option, .icon-btn');
+    if (!target || target.disabled) return;
+
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.9;
+    const ripple = document.createElement('span');
+    ripple.className = 'md-ripple';
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+    target.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 620);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initThemeSwitcher();
   initTabs();
+  initThemePhysics();
   initQuestion1();
   initQuestion2();
   initQuestion3();

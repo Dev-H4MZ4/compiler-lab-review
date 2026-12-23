@@ -1,12 +1,36 @@
 /* ============================================================================
-   10 Historical & Modern Web Design Philosophies (1995 – 2026)
-   Each [data-theme="..."] redefines visual DNA tokens & era-authentic details.
+   10 Authentic Historical & Modern UI Design Philosophies (1995 – 2026)
+   Engineered with real browser optics, textures, window chrome & micro-physics.
    ============================================================================ */
 
-/* ----------------------------------------------------------------------------
-   1. LIQUID GLASS (Apple iOS 26 Style) — Default
-   Luminous refractive crystal glass, specular rim lighting, vibrant aurora mesh
-   ---------------------------------------------------------------------------- */
+/* Shared Ambient Keyframes */
+@keyframes liquidDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33%      { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+  66%      { transform: translate3d(-4vw, 7vh, 0) scale(0.94); }
+}
+
+@keyframes liquidDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40%      { transform: translate3d(-7vw, -5vh, 0) scale(1.15); }
+  75%      { transform: translate3d(5vw, -3vh, 0) scale(0.92); }
+}
+
+@keyframes liquidDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(5vw, -6vh, 0) scale(1.1); }
+}
+
+@keyframes cyberScanSweep {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ============================================================================
+   1. APPLE LIQUID GLASS (iOS 26 / macOS Tahoe — 2025–2026)
+   True crystal-clear optical glass over vivid luminous fluid wallpaper,
+   real SVG refraction (Chromium) + chromatic specular rim + spring lens pill.
+   ============================================================================ */
 :root,
 [data-theme="liquid-glass"] {
   color-scheme: dark;
@@ -14,85 +38,318 @@
   --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --bg-page: #0a1428;
+  --mx: 50%;
+  --my: 15%;
+  --scroll-glint: 32%;
+
+  --bg-page: #06152c;
   --bg-page-image:
-    radial-gradient(ellipse 85% 60% at 15% 10%, rgba(56, 189, 248, 0.55) 0%, transparent 55%),
-    radial-gradient(ellipse 75% 55% at 88% 18%, rgba(168, 85, 247, 0.50) 0%, transparent 55%),
-    radial-gradient(ellipse 80% 55% at 50% 92%, rgba(45, 212, 191, 0.42) 0%, transparent 58%),
-    linear-gradient(160deg, #0b1630 0%, #101e42 48%, #151438 100%);
+    radial-gradient(ellipse 95% 65% at 14% 8%, rgba(14, 165, 233, 0.52) 0%, transparent 56%),
+    radial-gradient(ellipse 80% 58% at 88% 16%, rgba(251, 146, 60, 0.36) 0%, transparent 54%),
+    radial-gradient(ellipse 90% 60% at 50% 95%, rgba(20, 184, 166, 0.44) 0%, transparent 60%),
+    linear-gradient(155deg, #06142c 0%, #0a2548 45%, #0c1f3d 78%, #071326 100%);
+
+  /* Crystal-clear translucent glass (low opacity so wallpaper refracts vividly) */
   --bg-surface: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.08) 55%,
-    rgba(255, 255, 255, 0.13) 100%
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 46%,
+    rgba(255, 255, 255, 0.11) 100%
   );
-  --bg-surface-solid: rgba(20, 32, 60, 0.88);
-  --bg-elevated: rgba(255, 255, 255, 0.12);
-  --bg-input: rgba(255, 255, 255, 0.11);
-  --bg-code: rgba(8, 14, 30, 0.62);
-  --bg-badge: rgba(255, 255, 255, 0.18);
+  --bg-surface-solid: rgba(14, 31, 58, 0.78);
+  --bg-elevated: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  --bg-input: rgba(6, 18, 38, 0.36);
+  --bg-code: rgba(5, 14, 30, 0.58);
+  --bg-badge: rgba(255, 255, 255, 0.16);
 
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.86);
-  --text-muted: rgba(255, 255, 255, 0.68);
+  --text-secondary: rgba(244, 249, 255, 0.9);
+  --text-muted: rgba(218, 234, 255, 0.74);
 
-  --accent: rgba(255, 255, 255, 0.92);
-  --accent-2: #67e8f9;
-  --accent-contrast: #0b1630;
+  --accent: rgba(255, 255, 255, 0.94);
+  --accent-2: #7dd3fc;
+  --accent-contrast: #071934;
   --success: #5eead4;
   --danger: #fda4af;
   --warning: #fde047;
 
   --border-width: 1px;
   --border-style: solid;
-  --border-color: rgba(255, 255, 255, 0.30);
-  --border-strong: rgba(255, 255, 255, 0.55);
+  --border-color: rgba(255, 255, 255, 0.28);
+  --border-strong: rgba(255, 255, 255, 0.62);
 
   --radius-sm: 14px;
   --radius-md: 24px;
-  --radius-lg: 30px;
+  --radius-lg: 32px;
   --radius-pill: 999px;
 
+  /* Dual optical specular rim + subtle chromatic prism edge */
   --shadow-card:
-    0 20px 48px rgba(4, 10, 28, 0.42),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.18),
-    inset 1px 0 1px rgba(255, 255, 255, 0.25);
+    0 22px 52px rgba(2, 10, 26, 0.38),
+    0 2px 10px rgba(2, 10, 26, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.84),
+    inset 0 -1.5px 1.5px rgba(125, 211, 252, 0.26),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.34),
+    inset -1.5px 0 1.5px rgba(251, 146, 60, 0.22);
   --shadow-btn:
-    0 8px 24px rgba(4, 10, 28, 0.28),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+    0 10px 26px rgba(2, 10, 26, 0.3),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1.5px rgba(125, 211, 252, 0.32);
   --shadow-inset:
-    inset 0 1px 4px rgba(4, 10, 28, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    inset 0 2px 6px rgba(2, 10, 26, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 
-  --glass-blur: blur(32px) saturate(210%);
-  --header-bg: rgba(255, 255, 255, 0.14);
-  --table-head-bg: rgba(15, 28, 56, 0.92);
-  --table-row-hover: rgba(255, 255, 255, 0.14);
+  --glass-blur: blur(22px) saturate(220%) contrast(1.06) brightness(1.08);
+  --header-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  --table-head-bg: rgba(12, 30, 58, 0.84);
+  --table-row-hover: rgba(255, 255, 255, 0.13);
 
   --svg-node-fill: rgba(255, 255, 255, 0.16);
-  --svg-node-stroke: rgba(255, 255, 255, 0.85);
-  --svg-edge: rgba(255, 255, 255, 0.78);
-  --svg-highlight: #67e8f9;
+  --svg-node-stroke: rgba(255, 255, 255, 0.88);
+  --svg-edge: rgba(235, 246, 255, 0.84);
+  --svg-highlight: #7dd3fc;
 
-  accent-color: #67e8f9;
-  scrollbar-color: rgba(255, 255, 255, 0.45) rgba(10, 20, 40, 0.6);
+  accent-color: #7dd3fc;
+  scrollbar-color: rgba(255, 255, 255, 0.45) rgba(6, 21, 44, 0.55);
+}
+
+/* Vibrant iOS 26 Luminous Fluid Orbs Behind Liquid Glass */
+[data-theme="liquid-glass"] .era-orb {
+  opacity: 0.86;
+  filter: blur(54px);
+}
+
+[data-theme="liquid-glass"] .era-orb.orb-1 {
+  width: 52vmax;
+  height: 52vmax;
+  top: -14vmax;
+  left: -10vmax;
+  background: radial-gradient(circle, #38bdf8 0%, #0284c7 45%, transparent 72%);
+  animation: liquidDriftA 18s ease-in-out infinite;
+}
+
+[data-theme="liquid-glass"] .era-orb.orb-2 {
+  width: 44vmax;
+  height: 44vmax;
+  top: 12vh;
+  right: -12vmax;
+  background: radial-gradient(circle, #fb923c 0%, #f43f5e 42%, transparent 72%);
+  opacity: 0.58;
+  animation: liquidDriftB 22s ease-in-out infinite;
+}
+
+[data-theme="liquid-glass"] .era-orb.orb-3 {
+  width: 50vmax;
+  height: 50vmax;
+  bottom: -16vmax;
+  left: 22vw;
+  background: radial-gradient(circle, #2dd4bf 0%, #0d9488 45%, transparent 72%);
+  animation: liquidDriftC 20s ease-in-out infinite;
+}
+
+[data-theme="liquid-glass"] .era-orb.orb-4 {
+  width: 36vmax;
+  height: 36vmax;
+  top: 48vh;
+  left: 55vw;
+  background: radial-gradient(circle, #60a5fa 0%, #2563eb 48%, transparent 74%);
+  opacity: 0.65;
+  animation: liquidDriftA 25s ease-in-out infinite reverse;
+}
+
+/* Crisp caustic light streaks so glass refraction is visibly unmistakable */
+[data-theme="liquid-glass"] .era-ambient-overlay {
+  background:
+    radial-gradient(ellipse 65% 24% at 30% 28%, rgba(255, 255, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 20% at 75% 68%, rgba(125, 211, 252, 0.16), transparent 70%);
+}
+
+/* Real SVG Optical Refraction on Chromium browsers (clean fallback on Safari/Firefox) */
+@supports (backdrop-filter: url(#liquid-glass-refract)) {
+  [data-theme="liquid-glass"] .card,
+  [data-theme="liquid-glass"] .tip-banner,
+  [data-theme="liquid-glass"] .era-strip {
+    backdrop-filter: url(#liquid-glass-refract) blur(14px) saturate(215%) brightness(1.08);
+    -webkit-backdrop-filter: url(#liquid-glass-refract) blur(14px) saturate(215%) brightness(1.08);
+  }
+
+  [data-theme="liquid-glass"] .top-header,
+  [data-theme="liquid-glass"] .nav-tabs {
+    backdrop-filter: url(#liquid-lens-refract) blur(18px) saturate(225%) brightness(1.1);
+    -webkit-backdrop-filter: url(#liquid-lens-refract) blur(18px) saturate(225%) brightness(1.1);
+  }
+}
+
+/* Dynamic Specular Dome Reflection tracking pointer & scroll */
+[data-theme="liquid-glass"] .card,
+[data-theme="liquid-glass"] .tip-banner,
+[data-theme="liquid-glass"] .era-strip {
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+[data-theme="liquid-glass"] .card::before,
+[data-theme="liquid-glass"] .tip-banner::before,
+[data-theme="liquid-glass"] .era-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      420px circle at var(--mx, var(--scroll-glint)) var(--my, 8%),
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(125, 211, 252, 0.08) 32%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 18%,
+      transparent 44%
+    );
+  z-index: 0;
+}
+
+[data-theme="liquid-glass"] .card > *,
+[data-theme="liquid-glass"] .tip-banner > *,
+[data-theme="liquid-glass"] .era-strip > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* iOS 26 Floating Liquid Glass Capsule Header & Nav Dock */
+[data-theme="liquid-glass"] .top-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 12px 36px rgba(2, 10, 26, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="liquid-glass"] .nav-tabs {
+  --nav-pad: 0.42rem;
+  --nav-gap: 0.45rem;
+  padding: var(--nav-pad);
+  gap: var(--nav-gap);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 16px 40px rgba(2, 10, 26, 0.36),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 1px rgba(125, 211, 252, 0.25);
+}
+
+[data-theme="liquid-glass"] .nav-lens-indicator {
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.18) 52%,
+    rgba(255, 255, 255, 0.30) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 6px 20px rgba(2, 10, 26, 0.28),
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(125, 211, 252, 0.35),
+    inset 2px 0 3px rgba(251, 146, 60, 0.22);
+}
+
+[data-theme="liquid-glass"] .nav-lens-indicator.is-moving {
+  filter: brightness(1.16);
+}
+
+[data-theme="liquid-glass"] .tab-btn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--radius-pill);
+  justify-content: center;
+}
+
+[data-theme="liquid-glass"] .tab-btn[aria-selected="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(2, 10, 26, 0.35);
+}
+
+[data-theme="liquid-glass"] .tab-btn[aria-selected="true"] .tab-num {
+  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Crystal Glass Buttons & Controls */
+[data-theme="liquid-glass"] .btn {
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(224, 242, 254, 0.82) 100%
+  );
+  color: #061834;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="liquid-glass"] .btn-secondary,
+[data-theme="liquid-glass"] .icon-btn,
+[data-theme="liquid-glass"] .philosophy-select {
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+[data-theme="liquid-glass"] .philosophy-select::picker(select) {
+  background: rgba(10, 26, 52, 0.92);
+  backdrop-filter: blur(26px) saturate(200%);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="liquid-glass"] .sub-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 8px 24px rgba(2, 10, 26, 0.2);
 }
 
 [data-theme="liquid-glass"] .table-wrapper {
-  background: rgba(14, 24, 48, 0.52);
-  backdrop-filter: blur(22px) saturate(180%);
+  background: rgba(8, 22, 46, 0.48);
+  backdrop-filter: blur(20px) saturate(190%);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 [data-theme="liquid-glass"] tbody th {
-  background: rgba(18, 32, 62, 0.9);
+  background: rgba(11, 28, 56, 0.88);
 }
 
-/* ----------------------------------------------------------------------------
-   2. WEB 1.0 / RETRO 95 (1995 – 1999)
-   Classic Windows 95 / early HTML bevels, system gray, zero border-radius
-   ---------------------------------------------------------------------------- */
+/* ============================================================================
+   2. WEB 1.0 / WINDOWS 95 (1995 – 1999)
+   Authentic Win95 OS window chrome (_ □ ×), double 3D bevels, zero radii,
+   classic #008080 teal desktop & Taskbar styling.
+   ============================================================================ */
 [data-theme="web-1995"] {
   color-scheme: light;
   --font-heading: 'Tahoma', 'Readex Pro', sans-serif;
@@ -109,7 +366,7 @@
   --bg-badge: #000080;
 
   --text-primary: #000000;
-  --text-secondary: #1f1f1f;
+  --text-secondary: #111111;
   --text-muted: #404040;
 
   --accent: #000080;
@@ -117,26 +374,39 @@
   --accent-contrast: #ffffff;
   --success: #006400;
   --danger: #b00000;
-  --warning: #8a5a00;
+  --warning: #806000;
 
   --border-width: 2px;
-  --border-style: outset;
-  --border-color: #ffffff;
-  --border-strong: #404040;
+  --border-style: solid;
+  --border-color: #808080;
+  --border-strong: #000000;
 
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
   --radius-pill: 0px;
 
-  --shadow-card: inset -2px -2px 0 #808080, inset 2px 2px 0 #ffffff, 2px 2px 0 #000000;
-  --shadow-btn: inset -2px -2px 0 #808080, inset 2px 2px 0 #ffffff;
-  --shadow-inset: inset 2px 2px 0 #808080, inset -2px -2px 0 #ffffff;
+  /* Authentic Win95 2-pixel double-bevel frame */
+  --shadow-card:
+    inset 1px 1px 0 #dfdfdf,
+    inset 2px 2px 0 #ffffff,
+    inset -1px -1px 0 #000000,
+    inset -2px -2px 0 #808080,
+    3px 3px 0 rgba(0, 0, 0, 0.35);
+  --shadow-btn:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #000000,
+    inset -2px -2px 0 #808080;
+  --shadow-inset:
+    inset 1px 1px 0 #808080,
+    inset 2px 2px 0 #000000,
+    inset -1px -1px 0 #ffffff,
+    inset -2px -2px 0 #dfdfdf;
 
   --glass-blur: none;
   --header-bg: #c0c0c0;
   --table-head-bg: #000080;
-  --table-row-hover: #dbeafe;
+  --table-row-hover: #000080;
 
   --svg-node-fill: #ffffff;
   --svg-node-stroke: #000080;
@@ -147,16 +417,54 @@
   scrollbar-color: #808080 #dfdfdf;
 }
 
-[data-theme="web-1995"] .badge,
-[data-theme="web-1995"] thead th {
-  color: #ffffff;
+/* Subtle Win95 desktop pixel-dither texture */
+[data-theme="web-1995"] .era-ambient-overlay {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Win95 Taskbar Header */
+[data-theme="web-1995"] .top-header {
+  border-top: 2px solid #ffffff;
+  border-bottom: 2px solid #000000;
+  box-shadow: inset 0 -2px 0 #808080;
+}
+
+[data-theme="web-1995"] .brand-mark {
+  background: #c0c0c0;
+  color: #000080;
+  border: none;
+  box-shadow: var(--shadow-btn);
+}
+
+/* Classic Win95 Active Window Title Bar with real _ □ × control buttons */
+[data-theme="web-1995"] .card {
+  border: none;
+  padding: 4px 1.15rem 1.15rem;
 }
 
 [data-theme="web-1995"] .card-header-bar {
-  background: linear-gradient(90deg, #000080, #1084d0);
+  background: linear-gradient(90deg, #1084d0 0%, #000080 100%);
   color: #ffffff;
-  padding: 0.45rem 0.75rem;
-  margin: -1.25rem -1.25rem 1rem -1.25rem;
+  padding: 0.42rem 0.65rem 0.42rem 4.8rem;
+  margin: 0 -1.11rem 0.95rem -1.11rem;
+  border-bottom: 2px solid #808080;
+  align-items: center;
+}
+
+/* Authentic pixel-crisp 3-button Win95 window controls (_ □ ×) on the left (RTL) */
+[data-theme="web-1995"] .card-header-bar::after {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 58px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-size: 58px 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='18' viewBox='0 0 58 18'%3E%3Cg%3E%3Crect x='0' y='0' width='18' height='18' fill='%23c0c0c0'/%3E%3Cpath d='M0 17V0h17' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3Cpath d='M17.5 0v17.5H0' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3Cpath d='M16 1.5v14.5H1.5' stroke='%23808080' stroke-width='1' fill='none'/%3E%3Cpath d='M5 5l8 8M13 5l-8 8' stroke='%23000' stroke-width='1.8'/%3E%3C/g%3E%3Cg transform='translate(20,0)'%3E%3Crect x='0' y='0' width='18' height='18' fill='%23c0c0c0'/%3E%3Cpath d='M0 17V0h17' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3Cpath d='M17.5 0v17.5H0' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3Cpath d='M16 1.5v14.5H1.5' stroke='%23808080' stroke-width='1' fill='none'/%3E%3Crect x='4.5' y='4.5' width='9' height='8.5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Cline x1='4.5' y1='6' x2='13.5' y2='6' stroke='%23000' stroke-width='2'/%3E%3C/g%3E%3Cg transform='translate(40,0)'%3E%3Crect x='0' y='0' width='18' height='18' fill='%23c0c0c0'/%3E%3Cpath d='M0 17V0h17' stroke='%23fff' stroke-width='1.5' fill='none'/%3E%3Cpath d='M17.5 0v17.5H0' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3Cpath d='M16 1.5v14.5H1.5' stroke='%23808080' stroke-width='1' fill='none'/%3E%3Cline x1='5' y1='12.5' x2='13' y2='12.5' stroke='%23000' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 [data-theme="web-1995"] .card-header-bar h2,
@@ -165,38 +473,137 @@
   color: #ffffff;
 }
 
-/* ----------------------------------------------------------------------------
-   3. SKEUOMORPHISM (2007 – 2012)
-   Warm textured linen/parchment, tactile glossy gradients, embossed shadows
-   ---------------------------------------------------------------------------- */
+[data-theme="web-1995"] .card-header-bar code {
+  color: #000000;
+  background: #dfdfdf;
+}
+
+[data-theme="web-1995"] .badge,
+[data-theme="web-1995"] thead th {
+  color: #ffffff;
+  border: none;
+  box-shadow: inset 1px 1px 0 #4060c0, inset -1px -1px 0 #000040;
+}
+
+[data-theme="web-1995"] .btn,
+[data-theme="web-1995"] .icon-btn,
+[data-theme="web-1995"] .tab-btn,
+[data-theme="web-1995"] .philosophy-select {
+  background: #c0c0c0;
+  color: #000000;
+  border: none;
+  box-shadow: var(--shadow-btn);
+}
+
+[data-theme="web-1995"] .btn:active:not(:disabled),
+[data-theme="web-1995"] .icon-btn:active,
+[data-theme="web-1995"] .tab-btn[aria-selected="true"] {
+  background: #b8b8b8;
+  color: #000000;
+  box-shadow: var(--shadow-inset);
+  transform: translate(1px, 1px);
+}
+
+[data-theme="web-1995"] .tab-btn[aria-selected="true"] .tab-num {
+  background: #000080;
+  color: #ffffff;
+}
+
+[data-theme="web-1995"] .btn:focus-visible,
+[data-theme="web-1995"] .tab-btn:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+[data-theme="web-1995"] .nav-lens-indicator {
+  display: none;
+}
+
+[data-theme="web-1995"] .sub-card,
+[data-theme="web-1995"] .era-strip,
+[data-theme="web-1995"] .tip-banner {
+  border: none;
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="web-1995"] .input-field,
+[data-theme="web-1995"] pre,
+[data-theme="web-1995"] .table-wrapper {
+  border: none;
+  box-shadow: var(--shadow-inset);
+}
+
+[data-theme="web-1995"] pre,
+[data-theme="web-1995"] .code-block,
+[data-theme="web-1995"] code {
+  color: #000000;
+}
+
+[data-theme="web-1995"] tbody tr:hover td,
+[data-theme="web-1995"] tbody tr:hover th,
+[data-theme="web-1995"] tbody tr.row-active td,
+[data-theme="web-1995"] tbody tr.row-active th {
+  background: #000080;
+  color: #ffffff;
+}
+
+[data-theme="web-1995"] tbody tr:hover .ex-good,
+[data-theme="web-1995"] tbody tr:hover .ex-bad {
+  color: #ffff00;
+}
+
+@media (max-width: 640px) {
+  [data-theme="web-1995"] .nav-tabs {
+    bottom: 0;
+    inset-inline: 0;
+    border-radius: 0;
+    border: none;
+    border-top: 2px solid #ffffff;
+    box-shadow: inset 0 1px 0 #dfdfdf;
+  }
+}
+
+/* ============================================================================
+   3. SKEUOMORPHISM (iOS 6 / Mac OS X Aqua — 2007–2012)
+   Stitched leather header bar, woven linen canvas, embossed paper cards,
+   authentic split-gloss Aqua glass buttons & letterpress typography.
+   ============================================================================ */
 [data-theme="skeuomorphism"] {
   color-scheme: light;
   --font-heading: 'Readex Pro', Georgia, serif;
   --font-body: 'IBM Plex Sans Arabic', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --bg-page: #dfd6c7;
+  --bg-page: #d8cebe;
   --bg-page-image:
     repeating-linear-gradient(
       90deg,
-      rgba(120, 96, 68, 0.04) 0px,
-      rgba(120, 96, 68, 0.04) 1px,
+      rgba(92, 70, 45, 0.055) 0px,
+      rgba(92, 70, 45, 0.055) 1px,
       transparent 1px,
       transparent 4px
     ),
-    radial-gradient(circle at 50% 0%, #efe9de 0%, #d2c5b0 100%);
-  --bg-surface: linear-gradient(180deg, #faf6ef 0%, #ede4d5 100%);
-  --bg-surface-solid: #f4ede1;
-  --bg-elevated: linear-gradient(180deg, #ffffff 0%, #f1e9dc 100%);
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at 50% 0%, #efe7d8 0%, #cbbca3 100%);
+
+  --bg-surface: linear-gradient(180deg, #fdfbf6 0%, #f1e8d9 100%);
+  --bg-surface-solid: #f4ece0;
+  --bg-elevated: linear-gradient(180deg, #ffffff 0%, #f3ebde 100%);
   --bg-input: #fffdf9;
-  --bg-code: #2c2520;
-  --bg-badge: #e6d5b8;
+  --bg-code: #27201b;
+  --bg-badge: linear-gradient(180deg, #f3e4c8 0%, #dfc69c 100%);
 
-  --text-primary: #2a2118;
-  --text-secondary: #4e4032;
-  --text-muted: #6e5c4a;
+  --text-primary: #281e15;
+  --text-secondary: #4a3b2c;
+  --text-muted: #6e5a46;
 
-  --accent: #1d5fa7;
+  --accent: #1c65b8;
   --accent-2: #8c4a1d;
   --accent-contrast: #ffffff;
   --success: #1f7a3e;
@@ -205,47 +612,113 @@
 
   --border-width: 1px;
   --border-style: solid;
-  --border-color: #bfa98e;
-  --border-strong: #8f785c;
+  --border-color: #bfa98b;
+  --border-strong: #7c6244;
 
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-md: 13px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
   --shadow-card:
-    0 10px 24px rgba(58, 42, 24, 0.2),
-    0 2px 4px rgba(58, 42, 24, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 12px 26px rgba(48, 34, 18, 0.22),
+    0 2px 5px rgba(48, 34, 18, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(168, 144, 112, 0.4);
   --shadow-btn:
-    0 3px 6px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.18);
-  --shadow-inset: inset 0 2px 5px rgba(58, 42, 24, 0.25);
+    0 3px 7px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.26);
+  --shadow-inset:
+    inset 0 2px 6px rgba(48, 34, 18, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.85);
 
   --glass-blur: none;
-  --header-bg: linear-gradient(180deg, #5c4632 0%, #3d2d1f 100%);
-  --table-head-bg: #e2d4be;
-  --table-row-hover: rgba(29, 95, 167, 0.08);
+  --header-bg: linear-gradient(180deg, #684d35 0%, #4b3523 52%, #3a2719 100%);
+  --table-head-bg: linear-gradient(180deg, #eadcc6 0%, #d7c3a3 100%);
+  --table-row-hover: rgba(28, 101, 184, 0.08);
 
   --svg-node-fill: #fffdf8;
   --svg-node-stroke: #8c4a1d;
-  --svg-edge: #4e4032;
-  --svg-highlight: #1d5fa7;
+  --svg-edge: #4a3b2c;
+  --svg-highlight: #1c65b8;
 
-  accent-color: #1d5fa7;
+  accent-color: #1c65b8;
   scrollbar-color: #8f785c #e6dccb;
 }
 
+/* Stitched iOS 6 Leather Header with authentic dashed golden stitching seam */
 [data-theme="skeuomorphism"] .top-header {
-  color: #f8f2e7;
-  border-bottom: 2px solid #261b12;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #fbf5ea;
+  border-bottom: 3px solid #22160d;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="skeuomorphism"] .top-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  border-bottom: 1.5px dashed rgba(235, 200, 142, 0.58);
+  pointer-events: none;
+}
+
+[data-theme="skeuomorphism"] .top-header .brand-title {
+  color: #fdf6e9;
 }
 
 [data-theme="skeuomorphism"] .top-header .brand-subtitle,
 [data-theme="skeuomorphism"] .top-header label {
-  color: #e6d5b8;
+  color: #e6d2b2;
+}
+
+/* Iconic iOS 6 / Mac OS X Aqua Split-Gloss Glass Buttons */
+[data-theme="skeuomorphism"] .btn,
+[data-theme="skeuomorphism"] .brand-mark,
+[data-theme="skeuomorphism"] .tab-btn[aria-selected="true"] {
+  background: linear-gradient(
+    180deg,
+    #63afff 0%,
+    #3185e6 49%,
+    #1b68c9 50%,
+    #1557ad 100%
+  );
+  border-color: #12468b;
+  color: #ffffff;
+  text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.48);
+  box-shadow:
+    0 3px 8px rgba(15, 52, 108, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="skeuomorphism"] .btn-secondary,
+[data-theme="skeuomorphism"] .icon-btn,
+[data-theme="skeuomorphism"] .philosophy-select {
+  background: linear-gradient(180deg, #ffffff 0%, #ece3d5 49%, #dfd3bf 50%, #e9dfd0 100%);
+  color: #2b2117;
+  border-color: #9e876a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="skeuomorphism"] .nav-lens-indicator {
+  display: none;
+}
+
+/* Stitched Leather Paper Card Binding Accent */
+[data-theme="skeuomorphism"] .card {
+  border-top: 4px solid #8c5a32;
+}
+
+[data-theme="skeuomorphism"] .sub-card {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 5px rgba(58, 42, 24, 0.12);
 }
 
 [data-theme="skeuomorphism"] pre,
@@ -253,24 +726,24 @@
   color: #f7efe4;
 }
 
-/* ----------------------------------------------------------------------------
-   4. FLAT DESIGN (2012 – 2015)
-   Pure solid bold colors, zero shadows, crisp geometric simplicity
-   ---------------------------------------------------------------------------- */
+/* ============================================================================
+   4. FLAT DESIGN (Windows 8 Metro / iOS 7 — 2012–2015)
+   Pure solid bold blocks, zero shadows, zero gradients, sharp geometric tiles.
+   ============================================================================ */
 [data-theme="flat-design"] {
   color-scheme: light;
   --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --bg-page: #ecf0f1;
+  --bg-page: #eaeff2;
   --bg-page-image: none;
   --bg-surface: #ffffff;
   --bg-surface-solid: #ffffff;
-  --bg-elevated: #f7f9fa;
+  --bg-elevated: #f4f7f9;
   --bg-input: #ffffff;
-  --bg-code: #2c3e50;
-  --bg-badge: #d6eaf8;
+  --bg-code: #1f2d3d;
+  --bg-badge: #00a896;
 
   --text-primary: #1a252f;
   --text-secondary: #34495e;
@@ -279,32 +752,32 @@
   --accent: #0078d7;
   --accent-2: #e74c3c;
   --accent-contrast: #ffffff;
-  --success: #1e8449;
-  --danger: #c0392b;
-  --warning: #b7791f;
+  --success: #16a085;
+  --danger: #e74c3c;
+  --warning: #f39c12;
 
   --border-width: 2px;
   --border-style: solid;
-  --border-color: #d5dbdb;
+  --border-color: #d6dde2;
   --border-strong: #0078d7;
 
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 4px;
-  --radius-pill: 4px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 0px;
 
   --shadow-card: none;
   --shadow-btn: none;
   --shadow-inset: none;
 
   --glass-blur: none;
-  --header-bg: #2c3e50;
-  --table-head-bg: #2c3e50;
-  --table-row-hover: #ebf5fb;
+  --header-bg: #1f2d3d;
+  --table-head-bg: #1f2d3d;
+  --table-row-hover: #e6f3fc;
 
   --svg-node-fill: #ffffff;
   --svg-node-stroke: #0078d7;
-  --svg-edge: #34495e;
+  --svg-edge: #2c3e50;
   --svg-highlight: #e74c3c;
 
   accent-color: #0078d7;
@@ -313,115 +786,267 @@
 
 [data-theme="flat-design"] .top-header {
   color: #ffffff;
-  border-bottom: 4px solid #0078d7;
+  border-bottom: 5px solid #0078d7;
 }
+
+[data-theme="flat-design"] .top-header .brand-title {
+  color: #ffffff;
+}
+
 [data-theme="flat-design"] .top-header .brand-subtitle,
 [data-theme="flat-design"] .top-header label {
-  color: #d5e4f0;
+  color: #cbd9e6;
 }
+
+/* Bold Metro Color-Blocked Accent Stripes */
+[data-theme="flat-design"] .card {
+  border: none;
+  border-inline-start: 6px solid #0078d7;
+}
+
+[data-theme="flat-design"] .tip-banner {
+  border: none;
+  background: #e74c3c;
+  color: #ffffff;
+}
+
+[data-theme="flat-design"] .tip-banner code {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+[data-theme="flat-design"] .era-strip {
+  border: none;
+  border-inline-start: 6px solid #16a085;
+}
+
+[data-theme="flat-design"] .badge {
+  color: #ffffff;
+  border: none;
+}
+
+[data-theme="flat-design"] .nav-lens-indicator {
+  display: none;
+}
+
+[data-theme="flat-design"] .btn:hover:not(:disabled) {
+  filter: none;
+  background: #005a9e;
+}
+
 [data-theme="flat-design"] thead th {
   color: #ffffff;
 }
+
 [data-theme="flat-design"] pre,
 [data-theme="flat-design"] .code-block {
   color: #ecf0f1;
 }
 
-/* ----------------------------------------------------------------------------
-   5. MATERIAL DESIGN (2014 – 2020)
-   Paper surfaces, crisp z-depth elevation shadows, Indigo + Teal palette
-   ---------------------------------------------------------------------------- */
+/* ============================================================================
+   5. GOOGLE MATERIAL DESIGN (2014 – 2020)
+   Paper Z-elevation hierarchy, Indigo App Bar + status bar, underline inputs,
+   sliding accent tab bar, and real JS Ink Ripple on every press!
+   ============================================================================ */
 [data-theme="material"] {
   color-scheme: light;
   --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --bg-page: #f3f5f9;
+  --bg-page: #f2f4f8;
   --bg-page-image: none;
   --bg-surface: #ffffff;
   --bg-surface-solid: #ffffff;
-  --bg-elevated: #fafbff;
-  --bg-input: #f8fafc;
+  --bg-elevated: #f8f9fc;
+  --bg-input: transparent;
   --bg-code: #263238;
   --bg-badge: #e8eaf6;
 
   --text-primary: #1a1f36;
-  --text-secondary: #3c4257;
-  --text-muted: #5e6680;
+  --text-secondary: #424a62;
+  --text-muted: #66708a;
 
   --accent: #3f51b5;
-  --accent-2: #00897b;
+  --accent-2: #009688;
   --accent-contrast: #ffffff;
   --success: #2e7d32;
-  --danger: #c62828;
-  --warning: #b26a00;
+  --danger: #d32f2f;
+  --warning: #ed6c02;
 
   --border-width: 1px;
   --border-style: solid;
-  --border-color: rgba(63, 81, 181, 0.12);
-  --border-strong: rgba(63, 81, 181, 0.35);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(63, 81, 181, 0.38);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 3px 6px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(63, 81, 181, 0.08);
-  --shadow-btn: 0 2px 4px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(63, 81, 181, 0.22);
-  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  /* Authentic Material dp2 / dp4 / dp6 layered elevation shadows */
+  --shadow-card:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-btn:
+    0 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0 2px 2px 0 rgba(0, 0, 0, 0.14),
+    0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  --shadow-inset: none;
 
   --glass-blur: none;
   --header-bg: #3f51b5;
   --table-head-bg: #e8eaf6;
-  --table-row-hover: #f5f6ff;
+  --table-row-hover: #f3f5ff;
 
   --svg-node-fill: #ffffff;
   --svg-node-stroke: #3f51b5;
   --svg-edge: #546e7a;
-  --svg-highlight: #00897b;
+  --svg-highlight: #009688;
 
   accent-color: #3f51b5;
   scrollbar-color: #3f51b5 #e0e4f0;
 }
 
+/* Iconic Android Lollipop Indigo 500 App Bar + Indigo 700 Status Strip */
 [data-theme="material"] .top-header {
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  border-bottom: none;
+  box-shadow:
+    inset 0 4px 0 #303f9f,
+    0 4px 10px rgba(0, 0, 0, 0.24);
 }
+
+[data-theme="material"] .top-header .brand-title {
+  color: #ffffff;
+}
+
 [data-theme="material"] .top-header .brand-subtitle,
 [data-theme="material"] .top-header label {
-  color: #e8eaf6;
+  color: #c5cae9;
 }
+
+[data-theme="material"] .card {
+  border: none;
+  transition: box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="material"] .card:hover {
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.14),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Material Underline Inputs */
+[data-theme="material"] .input-field {
+  border: none;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.28);
+  border-radius: 4px 4px 0 0;
+  background: rgba(63, 81, 181, 0.04);
+}
+
+[data-theme="material"] .input-field:focus {
+  outline: none;
+  border-bottom-color: #3f51b5;
+  background: rgba(63, 81, 181, 0.08);
+}
+
+/* Material Tab Bar with Pink/Teal Sliding Bottom Indicator */
+[data-theme="material"] .nav-tabs {
+  --nav-pad: 0px;
+  --nav-gap: 0px;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 0;
+  gap: 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="material"] .nav-lens-indicator {
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 3.5px solid #ff4081;
+  box-shadow: none;
+}
+
+[data-theme="material"] .tab-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  justify-content: center;
+  color: #5e6680;
+}
+
+[data-theme="material"] .tab-btn[aria-selected="true"] {
+  background: rgba(63, 81, 181, 0.06);
+  color: #3f51b5;
+  box-shadow: none;
+}
+
+[data-theme="material"] .tab-btn[aria-selected="true"] .tab-num {
+  background: #3f51b5;
+  color: #ffffff;
+}
+
+[data-theme="material"] .btn {
+  letter-spacing: 0.3px;
+  border: none;
+}
+
+[data-theme="material"] .btn:hover:not(:disabled) {
+  box-shadow:
+    0 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
 [data-theme="material"] pre,
 [data-theme="material"] .code-block {
   color: #eceff1;
 }
 
-/* ----------------------------------------------------------------------------
+@media (max-width: 640px) {
+  [data-theme="material"] .nav-tabs {
+    bottom: 0;
+    inset-inline: 0;
+    border-radius: 0;
+    border: none;
+    background: #ffffff;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.16);
+  }
+
+  [data-theme="material"] .nav-lens-indicator {
+    border-radius: 0;
+  }
+}
+
+/* ============================================================================
    6. NEUMORPHISM / SOFT UI (2019 – 2021)
-   Monochromatic pillowy extruded & inset dual shadows
-   ---------------------------------------------------------------------------- */
+   Monochromatic extruded soft-clay surfaces with dual directional lighting
+   and concave pressed-in active physics.
+   ============================================================================ */
 [data-theme="neumorphism"] {
   color-scheme: light;
   --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --bg-page: #e4e9f2;
+  --bg-page: #e4ebf5;
   --bg-page-image: none;
-  --bg-surface: #e4e9f2;
-  --bg-surface-solid: #e4e9f2;
-  --bg-elevated: #e4e9f2;
-  --bg-input: #e4e9f2;
-  --bg-code: #dce2ee;
-  --bg-badge: #e4e9f2;
+  --bg-surface: #e4ebf5;
+  --bg-surface-solid: #e4ebf5;
+  --bg-elevated: #e4ebf5;
+  --bg-input: #e4ebf5;
+  --bg-code: #dce4f0;
+  --bg-badge: #e4ebf5;
 
-  --text-primary: #252f44;
-  --text-secondary: #3f4c67;
-  --text-muted: #586682;
+  --text-primary: #2a3449;
+  --text-secondary: #43516d;
+  --text-muted: #62718f;
 
-  --accent: #4f46e5;
+  --accent: #5248e5;
   --accent-2: #0ea5e9;
   --accent-contrast: #ffffff;
   --success: #15803d;
@@ -430,58 +1055,114 @@
 
   --border-width: 1px;
   --border-style: solid;
-  --border-color: rgba(255, 255, 255, 0.65);
-  --border-strong: rgba(79, 70, 229, 0.35);
+  --border-color: rgba(255, 255, 255, 0.55);
+  --border-strong: rgba(255, 255, 255, 0.8);
 
   --radius-sm: 14px;
   --radius-md: 20px;
-  --radius-lg: 26px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
 
-  --shadow-card: 9px 9px 18px #c3cad8, -9px -9px 18px #ffffff;
-  --shadow-btn: 5px 5px 10px #c3cad8, -5px -5px 10px #ffffff;
-  --shadow-inset: inset 4px 4px 8px #c3cad8, inset -4px -4px 8px #ffffff;
+  --shadow-card: 10px 10px 22px #c2ccdc, -10px -10px 22px #ffffff;
+  --shadow-btn: 6px 6px 12px #c2ccdc, -6px -6px 12px #ffffff;
+  --shadow-inset: inset 5px 5px 10px #c2ccdc, inset -5px -5px 10px #ffffff;
 
   --glass-blur: none;
-  --header-bg: #e4e9f2;
-  --table-head-bg: #d9e0ec;
-  --table-row-hover: #edf1f8;
+  --header-bg: #e4ebf5;
+  --table-head-bg: #dae3f0;
+  --table-row-hover: #edf2fa;
 
-  --svg-node-fill: #e4e9f2;
-  --svg-node-stroke: #4f46e5;
+  --svg-node-fill: #e4ebf5;
+  --svg-node-stroke: #5248e5;
   --svg-edge: #475569;
   --svg-highlight: #0ea5e9;
 
-  accent-color: #4f46e5;
-  scrollbar-color: #9aa7c0 #e4e9f2;
+  accent-color: #5248e5;
+  scrollbar-color: #9aa7c0 #e4ebf5;
 }
 
-/* ----------------------------------------------------------------------------
+/* Carved Concave Nav Trough & Soft Pressed Active Tab */
+[data-theme="neumorphism"] .nav-tabs {
+  --nav-pad: 0.45rem;
+  --nav-gap: 0.45rem;
+  padding: var(--nav-pad);
+  gap: var(--nav-gap);
+  border-radius: 24px;
+  background: #e4ebf5;
+  box-shadow: inset 6px 6px 12px #c2ccdc, inset -6px -6px 12px #ffffff;
+}
+
+[data-theme="neumorphism"] .nav-lens-indicator {
+  border-radius: 18px;
+  background: #e4ebf5;
+  box-shadow: 5px 5px 10px #c2ccdc, -5px -5px 10px #ffffff;
+}
+
+[data-theme="neumorphism"] .tab-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+[data-theme="neumorphism"] .tab-btn[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: #5248e5;
+}
+
+[data-theme="neumorphism"] .tab-btn[aria-selected="true"] .tab-num {
+  background: #5248e5;
+  color: #ffffff;
+}
+
+[data-theme="neumorphism"] .btn {
+  background: #e4ebf5;
+  color: #5248e5;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-btn);
+}
+
+[data-theme="neumorphism"] .btn:active:not(:disabled),
+[data-theme="neumorphism"] .icon-btn:active {
+  box-shadow: var(--shadow-inset);
+  transform: scale(0.985);
+}
+
+[data-theme="neumorphism"] .sub-card {
+  box-shadow: inset 4px 4px 9px #c6d0df, inset -4px -4px 9px #ffffff;
+  border-color: transparent;
+}
+
+[data-theme="neumorphism"] .badge {
+  box-shadow: 3px 3px 6px #c2ccdc, -3px -3px 6px #ffffff;
+  border: none;
+}
+
+/* ============================================================================
    7. GLASSMORPHISM (2020 – 2023)
-   Vibrant purple-pink mesh gradient + frosted translucent glass panels
-   ---------------------------------------------------------------------------- */
+   Distinct from Liquid Glass: matte milky frosted acrylic with fine grain
+   over dreamy floating neon bokeh orbs.
+   ============================================================================ */
 [data-theme="glassmorphism"] {
   color-scheme: dark;
   --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --bg-page: #1e1445;
-  --bg-page-image:
-    radial-gradient(circle at 12% 15%, #ec4899 0%, transparent 40%),
-    radial-gradient(circle at 88% 20%, #6366f1 0%, transparent 45%),
-    radial-gradient(circle at 75% 88%, #06b6d4 0%, transparent 42%),
-    linear-gradient(135deg, #1b103f 0%, #2a1859 55%, #162044 100%);
-  --bg-surface: rgba(255, 255, 255, 0.13);
-  --bg-surface-solid: #2b1d5e;
-  --bg-elevated: rgba(255, 255, 255, 0.18);
-  --bg-input: rgba(15, 10, 40, 0.45);
+  --bg-page: #180f38;
+  --bg-page-image: linear-gradient(135deg, #160c36 0%, #271454 55%, #111b3e 100%);
+  --bg-surface: rgba(255, 255, 255, 0.14);
+  --bg-surface-solid: rgba(38, 22, 82, 0.88);
+  --bg-elevated: rgba(255, 255, 255, 0.16);
+  --bg-input: rgba(15, 10, 40, 0.42);
   --bg-code: rgba(15, 10, 36, 0.65);
-  --bg-badge: rgba(255, 255, 255, 0.18);
+  --bg-badge: rgba(255, 255, 255, 0.2);
 
   --text-primary: #ffffff;
-  --text-secondary: #e9e4ff;
-  --text-muted: #c7bef0;
+  --text-secondary: #eee9ff;
+  --text-muted: #ccc2f2;
 
   --accent: #f472b6;
   --accent-2: #67e8f9;
@@ -493,20 +1174,20 @@
   --border-width: 1px;
   --border-style: solid;
   --border-color: rgba(255, 255, 255, 0.28);
-  --border-strong: rgba(255, 255, 255, 0.5);
+  --border-strong: rgba(255, 255, 255, 0.52);
 
   --radius-sm: 12px;
   --radius-md: 18px;
-  --radius-lg: 24px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 12px 38px rgba(10, 5, 30, 0.38);
-  --shadow-btn: 0 8px 20px rgba(244, 114, 182, 0.35);
+  --shadow-card: 0 12px 38px rgba(10, 5, 30, 0.42);
+  --shadow-btn: 0 8px 22px rgba(244, 114, 182, 0.38);
   --shadow-inset: inset 0 1px 4px rgba(0, 0, 0, 0.25);
 
-  --glass-blur: blur(16px);
-  --header-bg: rgba(27, 16, 63, 0.58);
-  --table-head-bg: #36226f;
+  --glass-blur: blur(20px) saturate(140%);
+  --header-bg: rgba(255, 255, 255, 0.12);
+  --table-head-bg: rgba(54, 34, 111, 0.88);
   --table-row-hover: rgba(255, 255, 255, 0.12);
 
   --svg-node-fill: rgba(27, 16, 63, 0.85);
@@ -515,35 +1196,92 @@
   --svg-highlight: #67e8f9;
 
   accent-color: #f472b6;
-  scrollbar-color: #f472b6 #1e1445;
+  scrollbar-color: #f472b6 #180f38;
 }
 
-/* ----------------------------------------------------------------------------
+/* Dreamy 2021 Bokeh Orbs */
+[data-theme="glassmorphism"] .era-orb {
+  opacity: 0.78;
+  filter: blur(36px);
+}
+
+[data-theme="glassmorphism"] .era-orb.orb-1 {
+  width: 34vmax;
+  height: 34vmax;
+  top: 4vh;
+  left: 6vw;
+  background: radial-gradient(circle, #ec4899 0%, #db2777 55%, transparent 74%);
+  animation: liquidDriftA 22s ease-in-out infinite;
+}
+
+[data-theme="glassmorphism"] .era-orb.orb-2 {
+  width: 38vmax;
+  height: 38vmax;
+  top: 18vh;
+  right: 4vw;
+  background: radial-gradient(circle, #818cf8 0%, #4f46e5 55%, transparent 74%);
+  animation: liquidDriftB 24s ease-in-out infinite;
+}
+
+[data-theme="glassmorphism"] .era-orb.orb-3 {
+  width: 32vmax;
+  height: 32vmax;
+  bottom: 6vh;
+  left: 36vw;
+  background: radial-gradient(circle, #22d3ee 0%, #0891b2 55%, transparent 74%);
+  animation: liquidDriftC 20s ease-in-out infinite;
+}
+
+/* Matte Frosted Acrylic Fine Grain Texture on Cards */
+[data-theme="glassmorphism"] .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+  background-size: 6px 6px;
+}
+
+[data-theme="glassmorphism"] .nav-lens-indicator {
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.85), rgba(168, 85, 247, 0.85));
+  box-shadow: 0 8px 22px rgba(244, 114, 182, 0.35);
+}
+
+[data-theme="glassmorphism"] .tab-btn[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: #ffffff;
+}
+
+/* ============================================================================
    8. NEO-BRUTALISM (2021 – 2024)
-   Thick pure black 3px borders, hard offset drop shadows, acid yellow & coral
-   ---------------------------------------------------------------------------- */
+   Thick pure black 3px ink outlines, hard offset drop shadows, pop-art color
+   blocking, halftone dots & mechanical slam-down button physics.
+   ============================================================================ */
 [data-theme="neo-brutalism"] {
   color-scheme: light;
   --font-heading: 'Readex Pro', sans-serif;
   --font-body: 'IBM Plex Sans Arabic', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --bg-page: #fff8dc;
-  --bg-page-image:
-    radial-gradient(#111111 1px, transparent 1px);
+  --bg-page: #fff7d6;
+  --bg-page-image: none;
   --bg-surface: #ffffff;
   --bg-surface-solid: #ffffff;
   --bg-elevated: #fef08a;
   --bg-input: #ffffff;
   --bg-code: #18181b;
-  --bg-badge: #a5f3fc;
+  --bg-badge: #67e8f9;
 
   --text-primary: #111111;
-  --text-secondary: #222222;
-  --text-muted: #444444;
+  --text-secondary: #1c1c1c;
+  --text-muted: #404040;
 
   --accent: #ff5c5c;
-  --accent-2: #facc15;
+  --accent-2: #fde047;
   --accent-contrast: #111111;
   --success: #15803d;
   --danger: #b91c1c;
@@ -561,11 +1299,11 @@
 
   --shadow-card: 6px 6px 0px #111111;
   --shadow-btn: 4px 4px 0px #111111;
-  --shadow-inset: inset 3px 3px 0px rgba(0, 0, 0, 0.12);
+  --shadow-inset: inset 3px 3px 0px rgba(0, 0, 0, 0.14);
 
   --glass-blur: none;
-  --header-bg: #facc15;
-  --table-head-bg: #facc15;
+  --header-bg: #fde047;
+  --table-head-bg: #fde047;
   --table-row-hover: #fef9c3;
 
   --svg-node-fill: #fef08a;
@@ -574,85 +1312,199 @@
   --svg-highlight: #ff5c5c;
 
   accent-color: #111111;
-  scrollbar-color: #111111 #fff8dc;
+  scrollbar-color: #111111 #fff7d6;
 }
 
-[data-theme="neo-brutalism"] body {
-  background-size: 22px 22px;
+/* Crisp Comic Halftone Dot Background */
+[data-theme="neo-brutalism"] .era-ambient-overlay {
+  background-image: radial-gradient(#111111 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+  opacity: 0.22;
 }
+
+[data-theme="neo-brutalism"] .era-strip {
+  background: #6ee7b7;
+}
+
+[data-theme="neo-brutalism"] .tip-banner {
+  background: #fbcfe8;
+  border-color: #111111;
+}
+
+[data-theme="neo-brutalism"] .badge {
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+}
+
+/* Mechanical Slam-Down Press Physics */
+[data-theme="neo-brutalism"] .btn:hover:not(:disabled),
+[data-theme="neo-brutalism"] .icon-btn:hover {
+  filter: none;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111111;
+}
+
+[data-theme="neo-brutalism"] .btn:active:not(:disabled),
+[data-theme="neo-brutalism"] .icon-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #111111;
+}
+
+[data-theme="neo-brutalism"] .nav-lens-indicator {
+  display: none;
+}
+
+[data-theme="neo-brutalism"] .tab-btn[aria-selected="true"] {
+  background: #ff5c5c;
+  color: #111111;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
 [data-theme="neo-brutalism"] pre,
 [data-theme="neo-brutalism"] .code-block {
   color: #fef08a;
 }
 
-/* ----------------------------------------------------------------------------
+/* ============================================================================
    9. CYBERPUNK / TERMINAL HUD (2020s)
-   Obsidian void, neon cyan & magenta glows, technical grid
-   ---------------------------------------------------------------------------- */
+   Chamfered 45-degree sci-fi corner cuts, CRT scanlines, HUD brackets,
+   phosphor neon cyan & cyber magenta glow.
+   ============================================================================ */
 [data-theme="cyberpunk"] {
   color-scheme: dark;
   --font-heading: 'JetBrains Mono', 'Readex Pro', monospace;
   --font-body: 'IBM Plex Sans Arabic', 'JetBrains Mono', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --bg-page: #060912;
+  --bg-page: #050811;
   --bg-page-image:
-    linear-gradient(rgba(0, 245, 212, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 245, 212, 0.045) 1px, transparent 1px);
-  --bg-surface: rgba(11, 17, 32, 0.92);
-  --bg-surface-solid: #0b1120;
-  --bg-elevated: #11192e;
-  --bg-input: #070c18;
-  --bg-code: #04070f;
-  --bg-badge: rgba(0, 245, 212, 0.14);
+    linear-gradient(rgba(0, 245, 212, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 212, 0.06) 1px, transparent 1px);
+  --bg-surface: rgba(8, 14, 28, 0.9);
+  --bg-surface-solid: #091020;
+  --bg-elevated: rgba(13, 22, 42, 0.92);
+  --bg-input: #050a14;
+  --bg-code: #03060d;
+  --bg-badge: rgba(255, 42, 133, 0.18);
 
-  --text-primary: #e2fef9;
+  --text-primary: #e4fffb;
   --text-secondary: #a5f3fc;
-  --text-muted: #7dd3fc;
+  --text-muted: #67e8f9;
 
   --accent: #00f5d4;
   --accent-2: #ff2a85;
   --accent-contrast: #041215;
   --success: #00f5a0;
-  --danger: #ff3b7f;
+  --danger: #ff2a85;
   --warning: #ffd166;
 
   --border-width: 1px;
   --border-style: solid;
-  --border-color: rgba(0, 245, 212, 0.4);
+  --border-color: rgba(0, 245, 212, 0.45);
   --border-strong: #00f5d4;
 
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-pill: 4px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-pill: 2px;
 
-  --shadow-card: 0 0 22px rgba(0, 245, 212, 0.14), inset 0 0 12px rgba(0, 245, 212, 0.06);
-  --shadow-btn: 0 0 14px rgba(0, 245, 212, 0.35);
-  --shadow-inset: inset 0 0 10px rgba(0, 245, 212, 0.15);
+  --shadow-card:
+    0 0 24px rgba(0, 245, 212, 0.14),
+    inset 0 0 18px rgba(0, 245, 212, 0.06);
+  --shadow-btn: 0 0 16px rgba(0, 245, 212, 0.42);
+  --shadow-inset: inset 0 0 12px rgba(0, 245, 212, 0.16);
 
   --glass-blur: blur(8px);
-  --header-bg: rgba(6, 9, 18, 0.92);
-  --table-head-bg: #102032;
-  --table-row-hover: rgba(0, 245, 212, 0.1);
+  --header-bg: rgba(5, 8, 17, 0.94);
+  --table-head-bg: #0c1d30;
+  --table-row-hover: rgba(0, 245, 212, 0.12);
 
-  --svg-node-fill: #070c18;
+  --svg-node-fill: #060b16;
   --svg-node-stroke: #00f5d4;
   --svg-edge: #67e8f9;
   --svg-highlight: #ff2a85;
 
   accent-color: #00f5d4;
-  scrollbar-color: #00f5d4 #060912;
+  scrollbar-color: #00f5d4 #050811;
 }
 
 [data-theme="cyberpunk"] body {
   background-size: 28px 28px;
 }
 
-/* ----------------------------------------------------------------------------
-   10. BENTO MINIMAL (2023 – 2025)
-   Apple-grade calm neutral canvas, whisper-thin borders, generous radii
-   ---------------------------------------------------------------------------- */
+/* Subtle CRT Horizontal Scanlines Overlay */
+[data-theme="cyberpunk"] .era-ambient-overlay {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 245, 212, 0.03) 0px,
+    rgba(0, 245, 212, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Sci-Fi HUD Corner Bracket Glow on Cards */
+[data-theme="cyberpunk"] .card::before,
+[data-theme="cyberpunk"] .card::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+[data-theme="cyberpunk"] .card::before {
+  top: -1px;
+  right: -1px;
+  border-top: 2.5px solid #ff2a85;
+  border-right: 2.5px solid #ff2a85;
+}
+
+[data-theme="cyberpunk"] .card::after {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2.5px solid #00f5d4;
+  border-left: 2.5px solid #00f5d4;
+}
+
+/* Chamfered 45-degree Cut Corners on Cyberpunk Controls */
+[data-theme="cyberpunk"] .btn,
+[data-theme="cyberpunk"] .tab-btn,
+[data-theme="cyberpunk"] .badge {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+[data-theme="cyberpunk"] h1,
+[data-theme="cyberpunk"] h2 {
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.45);
+}
+
+[data-theme="cyberpunk"] .badge {
+  color: #ff6aa8;
+  border-color: rgba(255, 42, 133, 0.6);
+}
+
+[data-theme="cyberpunk"] .tab-btn[aria-selected="true"] {
+  background: #00f5d4;
+  color: #041215;
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.52);
+}
+
+[data-theme="cyberpunk"] .tab-btn[aria-selected="true"] .tab-num {
+  background: #041215;
+  color: #00f5d4;
+}
+
+[data-theme="cyberpunk"] .nav-lens-indicator {
+  display: none;
+}
+
+/* ============================================================================
+   10. BENTO MINIMAL (Apple Editorial — 2023–2026)
+   Whisper-thin borders, generous radii, calm studio neutral canvas,
+   translucent frosted navbar & ultra-clean typographic hierarchy.
+   ============================================================================ */
 [data-theme="bento-minimal"] {
   color-scheme: light;
   --font-heading: 'Readex Pro', system-ui, sans-serif;
@@ -663,10 +1515,10 @@
   --bg-page-image: none;
   --bg-surface: #ffffff;
   --bg-surface-solid: #ffffff;
-  --bg-elevated: #fafafa;
-  --bg-input: #f5f5f7;
+  --bg-elevated: #f8f8fa;
+  --bg-input: #f2f2f5;
   --bg-code: #1d1d1f;
-  --bg-badge: #eef2ff;
+  --bg-badge: #eef4ff;
 
   --text-primary: #1d1d1f;
   --text-secondary: #424245;
@@ -681,20 +1533,22 @@
 
   --border-width: 1px;
   --border-style: solid;
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.18);
+  --border-color: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.14);
 
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 26px;
   --radius-pill: 999px;
 
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
-  --shadow-btn: 0 2px 8px rgba(0, 113, 227, 0.22);
-  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-card:
+    0 2px 10px rgba(0, 0, 0, 0.03),
+    0 12px 30px rgba(0, 0, 0, 0.035);
+  --shadow-btn: 0 2px 10px rgba(0, 113, 227, 0.22);
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.05);
 
-  --glass-blur: blur(18px);
-  --header-bg: rgba(255, 255, 255, 0.85);
+  --glass-blur: blur(20px) saturate(180%);
+  --header-bg: rgba(255, 255, 255, 0.78);
   --table-head-bg: #f5f5f7;
   --table-row-hover: #f5f9ff;
 
@@ -707,7 +1561,63 @@
   scrollbar-color: #86868b #f5f5f7;
 }
 
+[data-theme="bento-minimal"] .card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+[data-theme="bento-minimal"] .card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.045),
+    0 16px 38px rgba(0, 0, 0, 0.055);
+}
+
+[data-theme="bento-minimal"] .nav-tabs {
+  --nav-pad: 0.35rem;
+  --nav-gap: 0.35rem;
+  padding: var(--nav-pad);
+  gap: var(--nav-gap);
+  border-radius: var(--radius-pill);
+  background: rgba(228, 228, 232, 0.78);
+}
+
+[data-theme="bento-minimal"] .nav-lens-indicator {
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.09);
+}
+
+[data-theme="bento-minimal"] .tab-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-pill);
+  justify-content: center;
+  color: #424245;
+}
+
+[data-theme="bento-minimal"] .tab-btn[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: #1d1d1f;
+}
+
+[data-theme="bento-minimal"] .tab-btn[aria-selected="true"] .tab-num {
+  background: #0071e3;
+  color: #ffffff;
+}
+
 [data-theme="bento-minimal"] pre,
 [data-theme="bento-minimal"] .code-block {
   color: #f5f5f7;
+}
+
+/* Respect Reduced Motion Accessibility Preference */
+@media (prefers-reduced-motion: reduce) {
+  .era-orb {
+    animation: none !important;
+  }
+  .nav-lens-indicator {
+    transition: none !important;
+  }
 }
